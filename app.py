@@ -57,21 +57,3 @@ if total == 0:
 else:
     st.bar_chart(pd.Series(record, name='횟수'))
     st.metric('승률', f"{record['승리'] / total * 100:.0f}%")
- 
-if st.session_state.result == '패배':          # ③ 결과와 새 게임
-    st.error('💥 지뢰를 밟았습니다!')
-if st.session_state.result == '승리':
-    st.success('🎉 승리! 지뢰를 모두 피했습니다.')
-    st.balloons()
-if done and st.button('새 게임'):
-    new_game()
-    st.rerun()
- 
-st.subheader('📊 전적')                         # ④ 전적 그래프
-record = st.session_state.record
-total = record['승리'] + record['패배']
-if total == 0:
-    st.caption('아직 끝난 게임이 없습니다.')
-else:
-    st.bar_chart(pd.Series(record, name='횟수'))
-    st.metric('승률', f"{record['승리'] / total * 100:.0f}%")
